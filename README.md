@@ -31,8 +31,6 @@ Admins publish posts (with cover uploads, categories, draft/published) from a pr
 
 [![Interactive architecture diagram](screenshots/architecture.png)](docs/architecture.html)
 
-*Generated with [Archify](https://github.com/tt-a1i/archify) — open [`docs/architecture.html`](docs/architecture.html) locally for the interactive version with source citations, Focus mode and node index.*
-
 ```
 Browser (frontend/, port 5600)            Laravel API (backend/, port 8002)
 ┌────────────────────────────┐   fetch    ┌──────────────────────────────┐
