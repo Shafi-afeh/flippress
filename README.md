@@ -29,6 +29,10 @@ Admins publish posts (with cover uploads, categories, draft/published) from a pr
 
 ## Architecture
 
+[![Interactive architecture diagram](screenshots/architecture.png)](docs/architecture.html)
+
+*Generated with [Archify](https://github.com/tt-a1i/archify) — open [`docs/architecture.html`](docs/architecture.html) locally for the interactive version with source citations, Focus mode and node index.*
+
 ```
 Browser (frontend/, port 5600)            Laravel API (backend/, port 8002)
 ┌────────────────────────────┐   fetch    ┌──────────────────────────────┐
@@ -68,6 +72,8 @@ flippress/
 │   ├── config.js             # Centralized API base URL
 │   ├── .env.example
 │   └── js/                   # api.js · ui.js · site.js · post.js · admin.js · auth-pages.js
+├── docs/
+│   └── architecture.html     # Interactive Archify diagram (source-cited)
 ├── screenshots/              # README screenshots
 └── postman/
     └── FlipPress_API.postman_collection.json
