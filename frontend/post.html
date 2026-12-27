@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfbfd">
+  <title>Post — FlipPress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/post.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.4 5.4L20 9l-4 4.2.9 5.8-4.9-2.9L7.1 19 8 13.2 4 9l5.6-.6L12 3Z" fill="currentColor"/></svg>
+        </span>
+        FlipPress
+      </a>
+      <nav class="nav-links" id="auth-area" aria-label="Account"></nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div id="post-error" class="notice notice-error" role="alert" hidden>
+      <span class="notice-icon" aria-hidden="true">!</span><span id="post-error-text"></span>
+      <a class="text-button" href="index.html">Back to posts</a>
+    </div>
+
+    <article id="article-slot">
+      <div class="loading-state"><span class="spinner" aria-hidden="true"></span><span>Opening the article…</span></div>
+    </article>
+
+    <section id="comments" class="comments-section" aria-labelledby="comments-title" hidden>
+      <h2 id="comments-title">Comments <span id="comment-count" class="count-pill">0</span></h2>
+      <div id="comments-error" class="notice notice-error" role="alert" hidden>
+        <span class="notice-icon" aria-hidden="true">!</span><span id="comments-error-text"></span>
+      </div>
+      <div id="comment-list"></div>
+
+      <!-- Guests get the gate; members get the form (POST needs Bearer token) -->
+      <div id="comment-gate" class="gate-panel" hidden>
+        <h3>Join the conversation</h3>
+        <p>Log in to leave a comment — this endpoint is protected by a Bearer token.</p>
+        <a class="btn btn-accent" href="login.html">Log in</a>
+        <a class="btn" href="register.html">Register</a>
+      </div>
+      <form id="comment-form" class="comment-form" hidden novalidate>
+        <div class="field">
+          <textarea id="comment-body" name="body" maxlength="1000" placeholder="Share your thoughts…" aria-describedby="comment-body-error"></textarea>
+          <p id="comment-body-error" class="field-error" aria-live="polite"></p>
+        </div>
+        <div>
+          <button id="comment-submit" class="btn btn-accent" type="submit">Post comment</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span><strong>FlipPress</strong> — mini CMS on Laravel + JWT.</span>
+    <a href="index.html">← All posts</a>
+  </footer>
+</body>
+</html>

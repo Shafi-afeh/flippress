@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfbfd">
+  <title>Studio — FlipPress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.4 5.4L20 9l-4 4.2.9 5.8-4.9-2.9L7.1 19 8 13.2 4 9l5.6-.6L12 3Z" fill="currentColor"/></svg>
+        </span>
+        FlipPress
+      </a>
+      <nav class="nav-links" id="auth-area" aria-label="Account"></nav>
+    </div>
+  </header>
+
+  <!-- Role guard: this panel only mounts when the verified role is 'admin'.
+       Guests are redirected to login, members back to the public site —
+       and the API still rejects non-admins with 401/403 regardless. -->
+  <main id="studio" class="shell" hidden>
+    <div class="admin-head">
+      <div>
+        <h1>Studio</h1>
+        <p>Drafts, publishing and covers — everything in one place.</p>
+      </div>
+      <div class="filters" style="margin:0">
+        <button class="chip is-active" type="button" data-status="">All</button>
+        <button class="chip" type="button" data-status="published">Published</button>
+        <button class="chip" type="button" data-status="draft">Drafts</button>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="num" id="stat-total">—</div><div class="lbl">Total posts</div></div>
+      <div class="stat-card"><div class="num" id="stat-published">—</div><div class="lbl">Published</div></div>
+      <div class="stat-card"><div class="num" id="stat-drafts">—</div><div class="lbl">Drafts</div></div>
+      <div class="stat-card"><div class="num" id="stat-comments">—</div><div class="lbl">Comments</div></div>
+    </div>
+
+    <div id="studio-error" class="notice notice-error" role="alert" hidden>
+      <span class="notice-icon" aria-hidden="true">!</span><span id="studio-error-text"></span>
+    </div>
+
+    <div class="admin-layout">
+      <div class="panel-card">
+        <h2>All posts</h2>
+        <p>Click a row's actions to edit, publish/unpublish, or delete.</p>
+        <div id="studio-list" aria-live="polite">
+          <div class="loading-state"><span class="spinner" aria-hidden="true"></span><span>Loading posts…</span></div>
+        </div>
+        <nav id="studio-pagination" class="pagination" aria-label="Post pages" hidden>
+          <button id="studio-prev" class="page-button" type="button" aria-label="Previous page">←</button>
+          <span id="studio-page-label" class="page-label"></span>
+          <button id="studio-next" class="page-button" type="button" aria-label="Next page">→</button>
+        </nav>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="editor-title">New post</h2>
+        <p id="editor-desc">Write it, attach a cover, publish.</p>
+        <form id="post-form" class="studio-form" novalidate>
+          <div class="field">
+            <label for="p-title">Title <span aria-hidden="true">*</span></label>
+            <input id="p-title" name="title" type="text" maxlength="255" placeholder="A great headline" aria-describedby="p-title-error">
+            <p id="p-title-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="p-excerpt">Excerpt</label>
+            <input id="p-excerpt" name="excerpt" type="text" maxlength="300" placeholder="One-line teaser shown on cards" aria-describedby="p-excerpt-error">
+            <p id="p-excerpt-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="p-body">Body <span aria-hidden="true">*</span></label>
+            <textarea id="p-body" name="body" placeholder="Write the story…" style="min-height:130px" aria-describedby="p-body-error"></textarea>
+            <p id="p-body-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="p-category">Category</label>
+              <select id="p-category" name="category_id" aria-describedby="p-category-error">
+                <option value="">— None —</option>
+              </select>
+              <p id="p-category-error" class="field-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="p-status">Status</label>
+              <select id="p-status" name="status" aria-describedby="p-status-error">
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+              </select>
+              <p id="p-status-error" class="field-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-cover">Cover image</label>
+            <div class="file-drop" id="file-drop">
+              <input id="p-cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="p-cover-error">
+              <div class="file-drop-empty" id="file-drop-empty">
+                <svg class="file-drop-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="5" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="9" cy="10" r="2" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="m4.5 17.5 4.2-4.2c.8-.8 2-.8 2.8 0l8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span><strong>Drag an image here</strong> or click to choose</span>
+                <span class="file-drop-hint">JPG, PNG or WEBP · max 5 MB · served publicly via /storage/</span>
+              </div>
+              <div class="file-drop-preview" id="file-drop-preview" hidden>
+                <img id="file-drop-thumb" alt="Chosen cover preview">
+                <span class="file-drop-meta"><strong id="file-drop-name"></strong><span id="file-drop-size"></span></span>
+                <button id="file-drop-clear" class="btn btn-sm" type="button">Remove</button>
+              </div>
+            </div>
+            <p id="p-cover-error" class="field-error" aria-live="polite"></p>
+            <div id="current-cover" class="current-cover" hidden></div>
+          </div>
+          <div id="form-status" class="form-status" role="status" hidden></div>
+          <button id="post-submit" class="submit-button" type="submit"><span>Publish post</span></button>
+          <button id="post-cancel" class="ghost-button" type="button" hidden>Cancel editing</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shown only when a stored session can't be verified (API unreachable). -->
+  <div id="server-down" class="denied-wrap" hidden>
+    <div class="denied-card">
+      <div class="big-icon" aria-hidden="true">📡</div>
+      <h1>Can't reach the server</h1>
+      <p>Your session couldn't be verified — the API isn't responding. Check the backend, then retry.</p>
+      <button id="server-retry" class="btn btn-accent" type="button">Retry</button>
+      <a class="btn" href="index.html">Back to posts</a>
+    </div>
+  </div>
+
+  <!-- Non-admins never reach this DOM — admin.js redirects them away. -->
+  <noscript>
+    <div class="denied-wrap">
+      <div class="denied-card">
+        <div class="big-icon" aria-hidden="true">🔒</div>
+        <h1>JavaScript required</h1>
+        <p>The Studio needs JavaScript to verify your admin session.</p>
+        <a class="btn" href="index.html">Back to posts</a>
+      </div>
+    </div>
+  </noscript>
+</body>
+</html>
