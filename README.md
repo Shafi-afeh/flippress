@@ -31,6 +31,8 @@ Admins publish posts (with cover uploads, categories, draft/published) from a pr
 
 [![Interactive architecture diagram](screenshots/architecture.png)](docs/architecture.html)
 
+[![JWT login + admin-guarded write sequence](screenshots/auth-flow.png)](docs/auth-flow.html)
+
 ```
 Browser (frontend/, port 5600)            Laravel API (backend/, port 8002)
 ┌────────────────────────────┐   fetch    ┌──────────────────────────────┐
@@ -71,7 +73,8 @@ flippress/
 │   ├── .env.example
 │   └── js/                   # api.js · ui.js · site.js · post.js · admin.js · auth-pages.js
 ├── docs/
-│   └── architecture.html     # Interactive Archify diagram (source-cited)
+│   ├── architecture.html     # Interactive Archify diagram (source-cited)
+│   └── auth-flow.html        # Interactive sequence: login → guards → write
 ├── screenshots/              # README screenshots
 └── postman/
     └── FlipPress_API.postman_collection.json
