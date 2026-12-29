@@ -5,11 +5,26 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "base_url", "value": "http://127.0.0.1:8002" },
-    { "key": "admin_token", "value": "" },
-    { "key": "user_token", "value": "" },
-    { "key": "post_id", "value": "1" },
-    { "key": "post_slug", "value": "welcome-to-flippress" }
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8002"
+    },
+    {
+      "key": "admin_token",
+      "value": ""
+    },
+    {
+      "key": "user_token",
+      "value": ""
+    },
+    {
+      "key": "post_id",
+      "value": "1"
+    },
+    {
+      "key": "post_slug",
+      "value": "welcome-to-flippress"
+    }
   ],
   "item": [
     {
@@ -19,87 +34,133 @@
           "name": "Register reader (role: user)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Accept", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"New Reader\",\n  \"email\": \"{{$randomEmail}}\",\n  \"password\": \"password123\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": "{{base_url}}/api/auth/register"
           },
-          "event": [{
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test('201 registered', () => pm.response.to.have.status(201));",
-                "pm.expect(pm.response.json().user.role).to.eql('user');"
-              ]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 registered', () => pm.response.to.have.status(201));",
+                  "pm.expect(pm.response.json().user.role).to.eql('user');"
+                ]
+              }
             }
-          }]
+          ]
         },
         {
           "name": "Login as admin (stores admin_token)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Accept", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"admin@flippress.test\",\n  \"password\": \"admin1234\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": "{{base_url}}/api/auth/login"
           },
-          "event": [{
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test('200 login', () => pm.response.to.have.status(200));",
-                "const res = pm.response.json();",
-                "pm.collectionVariables.set('admin_token', res.token);",
-                "pm.expect(res.user.role).to.eql('admin');"
-              ]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 login', () => pm.response.to.have.status(200));",
+                  "const res = pm.response.json();",
+                  "pm.collectionVariables.set('admin_token', res.token);",
+                  "pm.expect(res.user.role).to.eql('admin');"
+                ]
+              }
             }
-          }]
+          ]
         },
         {
           "name": "Login as reader (stores user_token)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Accept", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"user@flippress.test\",\n  \"password\": \"password123\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": "{{base_url}}/api/auth/login"
           },
-          "event": [{
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test('200 login', () => pm.response.to.have.status(200));",
-                "pm.collectionVariables.set('user_token', pm.response.json().token);"
-              ]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 login', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('user_token', pm.response.json().token);"
+                ]
+              }
             }
-          }]
+          ]
         },
         {
           "name": "Get me (Bearer)",
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{user_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
             ],
             "url": "{{base_url}}/api/auth/me"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -110,61 +171,112 @@
           "name": "List published posts",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Accept", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{base_url}}/api/posts?search=&category=&page=1",
-              "host": ["{{base_url}}"], "path": ["api", "posts"],
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "posts"
+              ],
               "query": [
-                { "key": "search", "value": "" },
-                { "key": "category", "value": "" },
-                { "key": "page", "value": "1" }
+                {
+                  "key": "search",
+                  "value": ""
+                },
+                {
+                  "key": "category",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
               ]
             }
           },
-          "event": [{
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test('200 published only', () => {",
-                "  pm.response.to.have.status(200);",
-                "  pm.response.json().data.forEach(p => pm.expect(p.status).to.eql('published'));",
-                "});",
-                "const p = pm.response.json().data[0];",
-                "if (p) { pm.collectionVariables.set('post_id', p.id); pm.collectionVariables.set('post_slug', p.slug); }"
-              ]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 published only', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.response.json().data.forEach(p => pm.expect(p.status).to.eql('published'));",
+                  "});",
+                  "const p = pm.response.json().data[0];",
+                  "if (p) { pm.collectionVariables.set('post_id', p.id); pm.collectionVariables.set('post_slug', p.slug); }"
+                ]
+              }
             }
-          }]
+          ]
         },
         {
           "name": "Post detail by slug",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Accept", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": "{{base_url}}/api/posts/{{post_slug}}"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Draft is invisible publicly (expect 404)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Accept", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": "{{base_url}}/api/posts/draft-upcoming-features"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('404 for draft', () => pm.response.to.have.status(404));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404 for draft', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Categories",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Accept", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": "{{base_url}}/api/categories"
           }
         }
@@ -178,71 +290,148 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{user_token}}" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\n  \"body\": \"Testing the comment flow from Postman.\"\n}", "options": { "raw": { "language": "json" } } },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"Testing the comment flow from Postman.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": "{{base_url}}/api/posts/{{post_id}}/comments"
           },
-          "event": [{
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test('201 comment', () => pm.response.to.have.status(201));",
-                "pm.collectionVariables.set('comment_id', pm.response.json().data.id);"
-              ]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 comment', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('comment_id', pm.response.json().data.id);"
+                ]
+              }
             }
-          }]
+          ]
         },
         {
           "name": "Comment without token (expect 401)",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\n  \"body\": \"should fail\"\n}", "options": { "raw": { "language": "json" } } },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"should fail\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": "{{base_url}}/api/posts/{{post_id}}/comments"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('401', () => pm.response.to.have.status(401));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Validation error (expect 422)",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{user_token}}" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\n  \"body\": \"\"\n}", "options": { "raw": { "language": "json" } } },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": "{{base_url}}/api/posts/{{post_id}}/comments"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('422 + errors.body', () => { pm.response.to.have.status(422); pm.expect(pm.response.json().errors).to.have.property('body'); });"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422 + errors.body', () => { pm.response.to.have.status(422); pm.expect(pm.response.json().errors).to.have.property('body'); });"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Delete own comment",
           "request": {
             "method": "DELETE",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{user_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
             ],
             "url": "{{base_url}}/api/comments/{{comment_id}}"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('200 deleted', () => pm.response.to.have.status(200));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 deleted', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -253,137 +442,262 @@
           "name": "Admin list WITHOUT token (expect 401)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Accept", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": "{{base_url}}/api/admin/posts"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('401', () => pm.response.to.have.status(401));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Admin list as READER (expect 403)",
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{user_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
             ],
             "url": "{{base_url}}/api/admin/posts"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('403', () => pm.response.to.have.status(403));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Admin list (incl. drafts)",
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
             ],
             "url": "{{base_url}}/api/admin/posts"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Create post + cover (FormData)",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
             ],
             "body": {
               "mode": "formdata",
               "formdata": [
-                { "key": "title", "value": "Postman Studio Test", "type": "text" },
-                { "key": "excerpt", "value": "Created from the Postman collection.", "type": "text" },
-                { "key": "body", "value": "Full body text for the created post.", "type": "text" },
-                { "key": "category_id", "value": "1", "type": "text" },
-                { "key": "status", "value": "published", "type": "text" },
-                { "key": "cover", "type": "file", "src": "" }
+                {
+                  "key": "title",
+                  "value": "Postman Studio Test",
+                  "type": "text"
+                },
+                {
+                  "key": "excerpt",
+                  "value": "Created from the Postman collection.",
+                  "type": "text"
+                },
+                {
+                  "key": "body",
+                  "value": "Full body text for the created post.",
+                  "type": "text"
+                },
+                {
+                  "key": "category_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "published",
+                  "type": "text"
+                },
+                {
+                  "key": "cover",
+                  "type": "file",
+                  "src": ""
+                }
               ]
             },
             "url": "{{base_url}}/api/admin/posts"
           },
-          "event": [{
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test('201 created', () => pm.response.to.have.status(201));",
-                "const d = pm.response.json().data;",
-                "pm.collectionVariables.set('post_id', d.id);",
-                "pm.collectionVariables.set('post_slug', d.slug);",
-                "if (d.cover_url) pm.expect(d.cover_url.startsWith('http')).to.be.true;"
-              ]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 created', () => pm.response.to.have.status(201));",
+                  "const d = pm.response.json().data;",
+                  "pm.collectionVariables.set('post_id', d.id);",
+                  "pm.collectionVariables.set('post_slug', d.slug);",
+                  "if (d.cover_url) pm.expect(d.cover_url.startsWith('http')).to.be.true;"
+                ]
+              }
             }
-          }]
+          ]
         },
         {
           "name": "Update post (POST + _method=PATCH)",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
             ],
             "body": {
               "mode": "formdata",
               "formdata": [
-                { "key": "_method", "value": "PATCH", "type": "text" },
-                { "key": "excerpt", "value": "Updated excerpt via method spoofing.", "type": "text" }
+                {
+                  "key": "_method",
+                  "value": "PATCH",
+                  "type": "text"
+                },
+                {
+                  "key": "excerpt",
+                  "value": "Updated excerpt via method spoofing.",
+                  "type": "text"
+                }
               ]
             },
             "url": "{{base_url}}/api/admin/posts/{{post_id}}"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('200 updated', () => pm.response.to.have.status(200));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 updated', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Toggle to draft (POST + _method=PATCH)",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
             ],
             "body": {
               "mode": "formdata",
               "formdata": [
-                { "key": "_method", "value": "PATCH", "type": "text" },
-                { "key": "status", "value": "draft", "type": "text" }
+                {
+                  "key": "_method",
+                  "value": "PATCH",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "draft",
+                  "type": "text"
+                }
               ]
             },
             "url": "{{base_url}}/api/admin/posts/{{post_id}}"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('200 draft', () => pm.expect(pm.response.json().data.status).to.eql('draft'));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 draft', () => pm.expect(pm.response.json().data.status).to.eql('draft'));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Delete post",
           "request": {
             "method": "DELETE",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
             ],
             "url": "{{base_url}}/api/admin/posts/{{post_id}}"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('200 deleted', () => pm.response.to.have.status(200));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 deleted', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -395,30 +709,199 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
             ],
             "url": "{{base_url}}/api/auth/logout"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('200 logged out', () => pm.response.to.have.status(200));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 logged out', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Admin list after logout (expect 401)",
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
             ],
             "url": "{{base_url}}/api/admin/posts"
           },
-          "event": [{
-            "listen": "test",
-            "script": { "type": "text/javascript", "exec": ["pm.test('401 after logout', () => pm.response.to.have.status(401));"] }
-          }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('401 after logout', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Quiz (member)",
+      "item": [
+        {
+          "name": "New question",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/quiz/question"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('201 question', () => pm.response.to.have.status(201));",
+                  "const q=pm.response.json(); pm.expect(q.options).to.have.lengthOf(4);",
+                  "pm.expect(q).to.not.have.property('correct');",
+                  "pm.collectionVariables.set('question_id', q.question_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit answer (media_id)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/api/quiz/questions/{{question_id}}/answer"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('graded', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json()).to.have.property('correct');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Re-submit -> 409 once rule",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/api/quiz/questions/{{question_id}}/answer"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('409 already answered', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My score",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/quiz/score"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200 score', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         }
       ]
     }

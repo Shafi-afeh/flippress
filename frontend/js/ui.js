@@ -28,6 +28,7 @@
       container.innerHTML = `
         ${adminLink}
         <a class="nav-link" href="index.html">Posts</a>
+        <a class="nav-link" href="quiz.html">Quiz</a>
         <span class="user-chip">
           <span class="user-avatar" aria-hidden="true">${initials(currentUser.name)}</span>
           <span class="user-name">${escapeHtml(currentUser.name)}</span>

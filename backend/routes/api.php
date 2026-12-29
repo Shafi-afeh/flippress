@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\QuizController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -39,6 +40,20 @@ Route::get('categories', [CategoryController::class, 'index']);
 Route::middleware('auth:api')->group(function () {
     Route::post('posts/{post}/comments', [CommentController::class, 'store'])->middleware('throttle:20,1');
     Route::delete('comments/{comment}', [CommentController::class, 'destroy']);
+});
+
+/*
+|--------------------------------------------------------------------------
+| Quiz — media title guessing (any logged-in user)
+|--------------------------------------------------------------------------
+| question -> new randomized question (never reveals the answer)
+| answer   -> server-side grading, one submission per question
+| score    -> the caller's own totals only
+*/
+Route::middleware('auth:api')->group(function () {
+    Route::get('quiz/question', [QuizController::class, 'question']);
+    Route::post('quiz/questions/{question}/answer', [QuizController::class, 'answer']);
+    Route::get('quiz/score', [QuizController::class, 'score']);
 });
 
 /*

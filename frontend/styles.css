@@ -497,3 +497,26 @@ section[id], .comments-section { scroll-margin-top: 68px; }
     transition-duration: .01ms !important;
   }
 }
+
+/* Quiz page — text-only guessing card (rule: no covers before answering) */
+.quiz-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.quiz-title { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+.quiz-sub { color: var(--muted, #666); font-size: 14px; margin-top: 4px; }
+.quiz-score { display: flex; align-items: baseline; gap: 8px; background: #fff; border: 1px solid #e5e5ea; border-radius: 12px; padding: 10px 16px; }
+.score-num { font-size: 26px; font-weight: 700; color: #2b6cb0; }
+.score-label { font-size: 13px; color: #666; }
+.quiz-card { background: #fff; border: 1px solid #e5e5ea; border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.quiz-synopsis { font-size: 17px; line-height: 1.6; margin: 10px 0 20px; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quiz-option { padding: 14px 16px; border: 1.5px solid #e5e5ea; border-radius: 10px; background: #fbfbfd; font: inherit; font-weight: 500; cursor: pointer; transition: border-color .15s, background .15s, transform .05s; text-align: left; }
+.quiz-option:hover:not(:disabled) { border-color: #2b6cb0; background: #ebf4ff; }
+.quiz-option:active:not(:disabled) { transform: scale(.985); }
+.quiz-option:disabled { cursor: default; opacity: .75; }
+.quiz-option.is-correct { border-color: #38a169; background: #c6f6d5; color: #22543d; opacity: 1; }
+.quiz-option.is-wrong { border-color: #e53e3e; background: #fed7d7; color: #742a2a; opacity: 1; }
+.quiz-verdict { margin-top: 16px; font-weight: 600; font-size: 15px; }
+.quiz-verdict.ok { color: #22543d; }
+.quiz-verdict.bad { color: #742a2a; }
+.quiz-idle { text-align: center; color: #666; padding: 40px 0; }
+.quiz-actions { display: flex; justify-content: center; margin-top: 24px; }
+@media (max-width: 560px) { .quiz-options { grid-template-columns: 1fr; } }

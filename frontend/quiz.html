@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfbfd">
+  <title>Quiz — FlipPress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.4 5.4L20 9l-4 4.2.9 5.8-4.9-2.9L7.1 19 8 13.2 4 9l5.6-.6L12 3Z" fill="currentColor"/></svg>
+        </span>
+        FlipPress
+      </a>
+      <nav class="nav-links" id="auth-area" aria-label="Account"></nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Score strip — refreshed after every answer (GET /api/quiz/score) -->
+    <section class="quiz-header">
+      <div>
+        <h1 class="quiz-title">Title Quiz</h1>
+        <p class="quiz-sub">Read the synopsis, pick the matching title. No covers — text only.</p>
+      </div>
+      <div class="quiz-score" id="quiz-score" aria-live="polite">
+        <span class="score-num" id="score-correct">0</span>
+        <span class="score-label">correct of <span id="score-answered">0</span> answered</span>
+      </div>
+    </section>
+
+    <!-- Error banner for API failures (network, 401, 4xx) -->
+    <div id="quiz-error" class="notice notice-error" role="alert" hidden>
+      <span class="notice-icon" aria-hidden="true">!</span><span id="quiz-error-text"></span>
+    </div>
+
+    <!-- Question card: synopsis + the four shuffled title options.
+         Covers are intentionally absent — rule: text-only before answering. -->
+    <section id="quiz-card" class="quiz-card" hidden>
+      <span class="eyebrow">Synopsis</span>
+      <p id="quiz-synopsis" class="quiz-synopsis"></p>
+      <div id="quiz-options" class="quiz-options" role="group" aria-label="Title options"></div>
+      <p id="quiz-verdict" class="quiz-verdict" aria-live="assertive" hidden></p>
+    </section>
+
+    <!-- Idle state before the first question is fetched -->
+    <section id="quiz-idle" class="quiz-idle">
+      <p>Ready when you are — every question is generated fresh on the server.</p>
+    </section>
+
+    <div class="quiz-actions">
+      <button id="quiz-next" class="btn btn-primary" type="button">
+        <span id="quiz-next-label">Start quiz</span>
+      </button>
+    </div>
+  </main>
+</body>
+</html>
